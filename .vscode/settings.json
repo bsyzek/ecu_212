@@ -1,0 +1,28 @@
+{
+  // CMake: use the presets in CMakePresets.json (Debug/Release)
+  "cmake.useCMakePresets": "always",
+  "cmake.configureOnOpen": true,
+
+  // IntelliSense: use Microsoft C/C++ (cpptools) with .vscode/c_cpp_properties.json.
+  // Overrides the user-level "disabled". STM32Cube clangd is turned off for this
+  // workspace because it isn't running here and would conflict if it started.
+  "C_Cpp.intelliSenseEngine": "default",
+  "stm32cube-ide-clangd.enable": true,
+
+  "files.associations": {
+    "*.h": "c"
+},
+"cmake.cmakePath": "cube-cmake",
+"cmake.configureArgs": [
+    "-DCMAKE_COMMAND=cube-cmake"
+],
+"cmake.preferredGenerators": [
+    "Ninja"
+],
+"stm32cube-ide-clangd.path": "cube",
+"stm32cube-ide-clangd.arguments": [
+    "starm-clangd",
+    "--query-driver=${env:CUBE_BUNDLE_PATH}/gnu-tools-for-stm32/15.3.1+st.1/bin/arm-none-eabi-gcc*",
+    "--query-driver=${env:CUBE_BUNDLE_PATH}/gnu-tools-for-stm32/15.3.1+st.1/bin/arm-none-eabi-g++*"
+]
+}
