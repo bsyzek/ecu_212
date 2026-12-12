@@ -23,7 +23,8 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include <stdio.h>
+#include "debug_uart.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -33,8 +34,7 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-#define BLINK_FAST_MS 50U
-#define BLINK_SLOW_MS 500U
+#define PRINT_PERIOD_MS 500U
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -90,25 +90,28 @@ int main(void)
   MX_GPIO_Init();
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
-
+  printf("ecu_212 booting...\r\n");
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
+  uint32_t loops          = 0;
+  uint32_t now            = 0;
+  uint32_t last_print_ms  = 0;
   while (1)
   {
+    loops++;
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    if (HAL_GPIO_ReadPin(B1_GPIO_Port, B1_Pin) == GPIO_PIN_RESET) 
+    now = HAL_GetTick();
+    if ((now - last_print_ms) >= PRINT_PERIOD_MS)
     {
-      HAL_Delay(BLINK_SLOW_MS);
+      last_print_ms = now;
+      HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
+      printf("t=%lu, loops=%lu\r\n", now, loops);
+      loops = 0;
     }
-    else
-    {
-      HAL_Delay(BLINK_FAST_MS);
-    }
-    HAL_GPIO_TogglePin(LD2_GPIO_Port, LD2_Pin);
   }
   /* USER CODE END 3 */
 }
